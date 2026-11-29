@@ -30,7 +30,7 @@ The trial README lists five defects for later fixes, tracked locally as `.scratc
 
 ## Next session
 
-No open tickets or trial defects remain. CI passed on `195abc0`, and tag `v1.0.1` and its [GitHub Release](https://github.com/sayyidmibrahiim/lazy-vibers-recipe/releases/tag/v1.0.1) are published. Installing `#v1.0.1` into a clean folder gave all seven skills, and the helper script reported version 1.0.1. Ask the owner what comes next. Keep the one-change-per-session pattern and a fresh handoff after each change.
+No open tickets or trial defects remain. CI passed on `195abc0`, and tag `v1.0.1` and its [GitHub Release](https://github.com/sayyidmibrahiim/lazy-vibers-recipe/releases/tag/v1.0.1) are published. Installing `#v1.0.1` into a clean folder gave all seven skills, and the helper script reported version 1.0.1. On 2026-11-29 the README was updated for the finished v1.0.1 state: plan-first wording, agent-neutral install and start commands, trial results, and four trial dashboard screenshots. Ask the owner what comes next. Keep the one-change-per-session pattern and a fresh handoff after each change.
 
 ## Recover the working archive
 

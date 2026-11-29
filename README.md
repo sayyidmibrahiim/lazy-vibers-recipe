@@ -4,17 +4,21 @@
 
 **Turn a rough idea into a build plan another agent can pick up.**
 
+[![Release](https://img.shields.io/badge/Release-v1.0.1-2563eb?style=flat-square)](https://github.com/sayyidmibrahiim/lazy-vibers-recipe/releases/tag/v1.0.1)
 [![Agent skills](https://img.shields.io/badge/Agent_skills-7-2563eb?style=flat-square)](skills/README.md)
+[![Works with](https://img.shields.io/badge/Works_with-Claude_Code_·_Codex_·_Gemini_CLI_·_OpenCode_·_more-168268?style=flat-square)](INSTALL.md#harness-table)
 [![Viewer](https://img.shields.io/badge/Viewer-local-168268?style=flat-square)](#try-the-dashboard)
 [![License](https://img.shields.io/badge/License-MIT-e18536?style=flat-square)](LICENSE)
 
-[Try the dashboard](#try-the-dashboard) · [Start a new idea](#start-a-new-idea) · [Screenshots](#screenshots) · [Sample plan](examples/meeting-room-demo/OVERVIEW.md)
+[Try the dashboard](#try-the-dashboard) · [Start a new idea](#start-a-new-idea) · [Tested on real plans](#tested-on-real-plans) · [Screenshots](#screenshots) · [Sample plan](examples/meeting-room-demo/OVERVIEW.md)
 
 </div>
 
 ---
 
 Recipe's **agent skills** interview you about what you want to build, research open questions, and turn your decisions into a set of project files called a **Blueprint Bundle**. Agents can talk with you in your language. The plan files and local dashboard use English.
+
+Recipe is **plan-first**. Its main job is a thorough plan that has been reviewed before any code is written. Building from that plan is an optional later step. The skills are plain `SKILL.md` folders, so they run in **Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot**, and other coding agents that support agent skills. [Supported agents](INSTALL.md#harness-table)
 
 [![Meeting Room Booker in the local dashboard, showing the original idea, first-release features, and status](docs/assets/readme/meeting-room-dashboard.png)](docs/assets/readme/meeting-room-dashboard.png)
 
@@ -40,20 +44,26 @@ You need **Node.js 24+**. The viewer runs on your machine and opens sample plans
 
 ## Start a new idea
 
-You need **Node.js 22.20+** and a coding agent that can search the web and read pages. This example installs all seven skills for **Codex** in a new project folder. See the commands for other agents in [the install guide](INSTALL.md).
+You need **Node.js 22.20+** and a coding agent that supports agent skills and can search the web and read pages.
 
-1. In a terminal, make a project folder and install the skills.
+1. In a terminal, make a project folder and install the skills for your agent. Replace `claude-code` with `codex`, `gemini-cli`, `opencode`, `cursor`, or `github-copilot` as needed.
 
    ```bash
    mkdir meeting-room-project
    cd meeting-room-project
-   npx --yes skills@1.9.0 add sayyidmibrahiim/lazy-vibers-recipe --copy --skill '*' --agent codex --yes
+   npx --yes skills@1.9.0 add sayyidmibrahiim/lazy-vibers-recipe --copy --skill '*' --agent claude-code --yes
    ```
 
-2. Open Codex in that folder and paste this into the conversation.
+2. Open your agent in that folder and start Recipe with your idea.
+
+   | Agent | Start command |
+   | --- | --- |
+   | Claude Code, Gemini CLI, OpenCode, Cursor, GitHub Copilot, and most others | `/lvr-init-new-idea` |
+   | Codex | `$lvr-init-new-idea` |
+   | Claude Code plugin install | `/lazy-vibers-recipe:lvr-init-new-idea` |
 
    ```text
-   $lvr-init-new-idea
+   /lvr-init-new-idea
 
    I want a web app for an eight-person team sharing two meeting rooms.
    People should see open 30-minute slots, reserve a slot, and cancel
@@ -61,15 +71,30 @@ You need **Node.js 22.20+** and a coding agent that can search the web and read 
    only one should succeed. Leave calendar sync out of the first release.
    ```
 
-3. When Recipe asks where to save the plan, choose to continue in the current folder. Answer the follow-up questions and confirm the scope. If you stop partway through, call `$lvr-continue` in the same folder to pick up from your recorded answers.
-4. When the plan is ready, run `$lvr-review-plan`, resolve any findings that block the build, then run `$lvr-handoff`. Give a fresh builder session the generated `HANDOFF-PROMPT.md` and a first task like this.
+3. When Recipe asks where to save the plan, choose to continue in the current folder. Answer the follow-up questions and confirm the scope. If you stop partway through, call `lvr-continue` in the same folder to pick up from your recorded answers.
+4. When the plan is ready, run `lvr-review-plan`, resolve any findings that block the build, then run `lvr-handoff`. If you want to build, give a fresh builder session in any agent the generated `HANDOFF-PROMPT.md` and a first task like this.
 
    ```text
    Read HANDOFF-PROMPT.md and AGENTS.md. Build milestone M0 only.
    Run its checks in VERIFICATION.md and report what passed or failed.
    ```
 
-Slash-command entry points include `/lvr-init-new-idea` and `/lvr-continue`. The Claude Code plugin uses `/lazy-vibers-recipe:lvr-init-new-idea`. [Skill catalog and install options](skills/README.md)
+Plugin, extension, and manual installs for each agent are in [the install guide](INSTALL.md). [Skill catalog and install options](skills/README.md)
+
+## Tested on real plans
+
+Version 1.0 was checked with two fresh planning sessions on real ideas, started in empty folders with live web research. Both plans passed the final review with no open findings and produced a handoff bundle. [Trial evidence](examples/trials-2026-11/README.md)
+
+| Project | Recorded answers | First review | Final review |
+| --- | --- | --- | --- |
+| **KPR House Hunter**, a local mortgage shortlist tool | 53 | Fix first, 7/10 | Build-ready, 10/10 |
+| **Futsal Court Booking**, a court reservation website | 54 | Fix first, 7/10 | Build-ready, 10/10 |
+
+The review caught real gaps before any code existed, such as a missing loan-age rule and an outdated regulation date. The five issues the trials found in Recipe itself are fixed in [v1.0.1](CHANGELOG.md).
+
+[![KPR House Hunter overview in the local dashboard, showing the original idea, plain-language overview, and a 10/10 review result](docs/assets/readme/trial-kpr-overview.png)](docs/assets/readme/trial-kpr-overview.png)
+
+Open either plan in the dashboard with `examples/trials-2026-11/kpr-house-hunter` or `examples/trials-2026-11/futsal-court-booking`.
 
 ## Screenshots
 
@@ -109,6 +134,29 @@ These screenshots use the fictional **Meeting Room Booker** plan. Select any ima
 </details>
 
 <details>
+<summary><b>Real trial plans · 4 views</b></summary>
+
+These plans come from the November 2026 trials. The interviews were held in Indonesian, and the plan files are in English.
+
+**KPR House Hunter · Overview**
+
+[![KPR House Hunter overview with the original idea and a Build-ready 10/10 review result](docs/assets/readme/trial-kpr-overview.png)](docs/assets/readme/trial-kpr-overview.png)
+
+**KPR House Hunter · Review and Brand**
+
+[![Review history with three runs and fixed findings about loan fees, tenor limits, and CSV formats](docs/assets/readme/trial-kpr-review.png)](docs/assets/readme/trial-kpr-review.png)
+
+**Futsal Court Booking · Overview**
+
+[![Futsal Court Booking overview with the original idea and plain-language summary](docs/assets/readme/trial-futsal-overview.png)](docs/assets/readme/trial-futsal-overview.png)
+
+**Futsal Court Booking · Progress and Decisions**
+
+[![All ten planning steps complete, with resolved questions and milestones awaiting a build](docs/assets/readme/trial-futsal-decisions.png)](docs/assets/readme/trial-futsal-decisions.png)
+
+</details>
+
+<details>
 <summary><b>Legacy generator · 4 views</b></summary>
 
 The optional generator walkthrough uses a local test model with example responses. [How to enable the legacy generator](#production-build-and-legacy-generator)
@@ -134,9 +182,7 @@ The optional generator walkthrough uses a local test model with example response
 <details>
 <summary><b>CLI · install and 7 workflow steps</b></summary>
 
-Start with the Codex prompts above. The captures below show commands run against a disposable copy of Meeting Room Booker, from the Skills CLI installer through Recipe's local helpers. Each caption describes what the command reached.
-
-Live Codex could not connect to the model service in the capture environment. [Codex connection check](docs/assets/readme/cli-codex-session.png)
+Start with the prompts above in your agent. The captures below show commands run against a disposable copy of Meeting Room Booker, from the Skills CLI installer through Recipe's local helpers. These helpers are the same in every agent. Each caption describes what the command reached.
 
 **Install**
 
@@ -196,7 +242,7 @@ A full plan has **20 base Markdown files**, a `blueprint.json` index, and extra 
 | **n8n workflow** | “Every Monday, read a team spreadsheet and send one summary to Slack. Skip empty rows and tell me if the sheet is unreachable.” |
 | **Browser extension** | “Save the current tab's title, URL, and my note into a local reading list. Let me export it as JSON.” |
 
-Recipe also has profiles for mobile apps, MCP servers, skills and plugins, agents, document Q&A, and games. Once you have a plan, use `/lvr-add-feature` to revisit scope, `/lvr-build` to execute milestones with checks, or `/lvr-personal-brand` after release verification. [All seven skills](skills/README.md#choose-a-skill)
+Recipe also has profiles for mobile apps, MCP servers, skills and plugins, agents, document Q&A, and games. Once you have a plan, use `lvr-add-feature` to revisit scope, `lvr-build` to execute milestones with checks, or `lvr-personal-brand` after release verification. [All seven skills](skills/README.md#choose-a-skill)
 
 ## Production build and legacy generator
 
@@ -209,4 +255,4 @@ The dashboard is a single-user local app without login and stores its project li
 
 ---
 
-[Installation by agent](INSTALL.md) · [Architecture and specs](docs/spec/00-overview.md) · [Contributor guide](CONTRIBUTING.md) · [Repository handoff](docs/agents/continuation.md) · [Language audit](docs/research/language-audit.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Booster credits](CREDITS.md) · [MIT license](LICENSE)
+[Installation by agent](INSTALL.md) · [Trial evidence](examples/trials-2026-11/README.md) · [Architecture and specs](docs/spec/00-overview.md) · [Contributor guide](CONTRIBUTING.md) · [Repository handoff](docs/agents/continuation.md) · [Language audit](docs/research/language-audit.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Booster credits](CREDITS.md) · [MIT license](LICENSE)
