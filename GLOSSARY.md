@@ -150,7 +150,7 @@ _Avoid_: silent default, auto-assume, best practice as a reason
 
 **Domain Brief**
 
-The Conductor's `.lvr/docs/research/domain-brief.md` after S0. It explains 8 to 15 relevant regulations, costs, common failures, terms, or user expectations. Each `U-NN` item has a dated source and a target Section. Section scans add items to the same file, and each item leads to a question or a cited `designer_filled` decision.
+The Conductor's `.lvr/docs/research/domain-brief.md` built after S1 closes. It explains 5 to 8 well-sourced regulations, cost traps (fee kinds, no price figures), common failures, terms, or user expectations. Each `U-NN` item has a dated source and a target Section. Section scans add items to the same file, and each item leads to a question or a cited `designer_filled` decision.
 
 _Avoid_: research notes, background, context dump
 

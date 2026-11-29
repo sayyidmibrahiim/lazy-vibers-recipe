@@ -220,3 +220,31 @@ test("the folder gate lets a setup that stopped at the probe start again", (t) =
   append("section_start", { section: "S0" });
   assert.equal(run("gate", "check").verdict, "refuse_existing");
 });
+
+test("the Domain Brief is built after S1, not after S0", (t) => {
+  const { dir, run, start } = fixture(t);
+  start();
+  const append = (type, payload) => run("journal", "append", "--type", type, "--payload", JSON.stringify(payload));
+  const log = (payload) => spawnSync(process.execPath, [cli, "--dir", dir, "research", "log", "--context", "--in", "-"], { encoding: "utf8", env: environment, input: JSON.stringify(payload) });
+  const step = (section) => ({ section, scope: "brief", topic: "Rules and regulations", queries: ["fixture query"], findings: ["U-01"],
+    sources: [{ url: "https://example.com/rule", accessed: date, live: true, primary: true }], outcome: "found" });
+  const warned = () => run("cite", "check", "--all").warnings?.some((w) => w.code === "NO_DOMAIN_BRIEF") ?? false;
+  append("section_done", { section: "S0", record: "S0-intake.md" });
+  append("section_start", { section: "S1" });
+  assert.equal(warned(), false);
+  const brief = path.join(dir, ".lvr/docs/research/domain-brief.md");
+  fs.mkdirSync(path.dirname(brief), { recursive: true });
+  fs.writeFileSync(brief, "# Domain Brief\n\n- Status: not started\n");
+  assert.equal(run("resume", "status").research.brief, "not_started");
+  fs.rmSync(brief);
+  append("section_done", { section: "S1", record: "S1-context.md" });
+  assert.equal(warned(), true);
+  fs.writeFileSync(brief, "# Domain Brief\n\n- Status: not started\n");
+  assert.equal(warned(), true);
+  fs.writeFileSync(brief, "# Domain Brief\n\n- Status: not started | in progress | complete\n");
+  assert.equal(run("resume", "status").research.brief, "in_progress");
+  fs.rmSync(brief);
+  assert.equal(log(step("S2")).status, 1);
+  assert.equal(log(step("S1")).status, 0);
+  assert.equal(log(step("S0")).status, 0);
+});

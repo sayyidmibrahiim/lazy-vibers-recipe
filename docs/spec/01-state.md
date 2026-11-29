@@ -11,7 +11,7 @@ All paths are relative to the **project folder** (created by `/lvr-init-new-idea
 │   ├── journal.ndjson      append-only event log (never rewritten)
 │   ├── docs/
 │   │   ├── sections/       section records: S0-intake.md, S1-context.md, ...
-│   │   └── research/       domain-brief.md: the Domain Brief + per-Section scan items (spec 07)
+│   │   └── research/       domain-brief.md: the Domain Brief (built after S1) + per-Section scan items (spec 07)
 │   ├── review/             plan review (spec 08): LEDGER.jsonl, learned-checks.md, REVIEW-<date>-<N>.md, runs/run-<N>/
 │   ├── recheck/            legacy RECHECK-<date>.md reports from /lvr-recheck-plan (read-only history)
 │   └── migrations/         v1-to-v2-<stamp>/: pre-migration copies of state.json + journal.ndjson (+ manifest.json), never deleted by LVR

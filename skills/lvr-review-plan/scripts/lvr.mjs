@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // ---------------------------------------------------------------- 1. constants
-const VERSION = "1.0.2";
+const VERSION = "1.0.3";
 const LVR_SCHEMA = 2;
 const SELF = fileURLToPath(import.meta.url);
 const SCRIPT_DIR = path.dirname(SELF);
@@ -4229,6 +4229,8 @@ const FEE_WORD_RE = /\b(?:fee|rate|interest|commission|mdr|tax|vat|levy|charge|p
 const VERSION_RE = /(?<![\w.])v\d+(?:\.\d+)+(?![\w])|(?<![\w.])\d+\.\d+\.\d+(?!\.?\d)/;
 const ANSWER_ID_G = /\bS(?:10|[0-9])\.q[0-9]+\b/g;
 const BRIEF_FILE = ".lvr/docs/research/domain-brief.md";
+/** The S1 scan creates the brief file with this status; the brief itself runs after S1 closes. */
+const BRIEF_NOT_STARTED = /(?:^|\n)\s*-?\s*Status:\s*not started\s*(?:\n|$)/i;
 /** Detection text: full-width forms folded (NFKC), zero-width characters and `*`/`_` emphasis removed (spec 07 §6.2). */
 const detectText = (line) => line.normalize("NFKC").replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").replace(/[*_]/g, "");
 const sourceKind = (raw) => { const line = detectText(raw); return CURRENCY_BEFORE.test(line) || CURRENCY_AFTER.test(line) ? "price" : PERCENT_RE.test(line) && FEE_WORD_RE.test(line) ? "fee or rate" : VERSION_RE.test(line) ? "version" : null; };
@@ -4374,7 +4376,7 @@ const stripTagSpans = (line, tags) => { let r = line; for (const t of [...tags].
 function fileOwner(rel) {
   const m = rel.match(/^\.lvr\/docs\/sections\/S(\d+)-(.*)\.md$/);
   if (m) return m[1] === "4" && m[2] === "additions" ? "lvr-add-feature" : `S${m[1]}`;
-  if (/^\.lvr\/docs\/research\//.test(rel)) return "S0";
+  if (/^\.lvr\/docs\/research\//.test(rel)) return "S1"; // the Domain Brief is built when S1 closes
   if (BRAND_MARKDOWN.test(rel)) return "lvr-personal-brand";
   return "S9";
 }
@@ -4693,7 +4695,7 @@ function citeAnalyze({ dir, files, all, state, journal, F, today, freshnessCateg
   findings.sort((a, b) => a._file - b._file || (a.line ?? 0) - (b.line ?? 0) || parseInt(a.id.slice(1), 10) - parseInt(b.id.slice(1), 10) || a._seq - b._seq);
   const out = [...findings, ...stateFindings].map((f) => Object.fromEntries(Object.entries(f).filter(([k]) => !k.startsWith("_"))));
 
-  if (state && sectionDone("S0") && briefText === null) warnings.push({ code: "NO_DOMAIN_BRIEF", message: "S0 is done but .lvr/docs/research/domain-brief.md does not exist (a project started before ticket 26): /lvr-continue builds it." });
+  if (state && sectionDone("S1") && (briefText === null || BRIEF_NOT_STARTED.test(briefText))) warnings.push({ code: "NO_DOMAIN_BRIEF", message: "S1 is done but the Domain Brief (.lvr/docs/research/domain-brief.md) is missing or not started: /lvr-continue builds it before S2." });
   if (journal.duplicate_rq_ids.length) warnings.push({ code: "DUPLICATE_RQ_ID", message: `Research id ${journal.duplicate_rq_ids.join(", ")} appears on more than one event (a hand-edited journal): the first event is used.` });
   if (!journal.exists) warnings.push({ code: "NO_JOURNAL", message: "There is no journal, so no RQ id resolves: every unverified marker is reported as I9." });
 
@@ -4779,7 +4781,8 @@ function validateResearch(type, p, forLog) {
   if (type === "context_research") {
     if (p.purpose !== undefined) throw invalid("purpose", "absent (context_research has no purpose)");
     if (!["brief", "scan"].includes(p.scope)) throw invalid("scope", "brief|scan");
-    if (p.scope === "brief" && p.section !== "S0") throw invalid("section", "S0 when scope is brief");
+    // The brief runs after S1 closes (section "S1"); projects started before 1.0.3 logged it under S0.
+    if (p.scope === "brief" && p.section !== "S1" && p.section !== "S0") throw invalid("section", "S1 (or S0 in older projects) when scope is brief");
     if (p.scope === "scan" && !/^S[1-8]$/.test(p.section ?? "")) throw invalid("section", "S1..S8 when scope is scan");
     if (!Array.isArray(p.findings) || !p.findings.every((x) => isStr(x) && /^U-\d{2,}$/.test(x))) throw invalid("findings", "an array of U-NN ids");
     if (p.note !== undefined && !isStr(p.note)) throw invalid("note", "a string");
@@ -8700,7 +8703,7 @@ function resumeStatus({ dir, flags }) {
     section: { current, status: section?.status ?? "pending", completed: SECTIONS.slice(0, 10).filter((id) => st.pipeline.sections[id]?.status === "done"), record: section?.record ?? null },
     product: { status: profile.status, types: profile.types, flags: profile.flags },
     research: {
-      brief: brief === null ? "missing" : /(?:^|\n)\s*-?\s*Status:\s*complete\s*(?:\n|$)/i.test(brief) ? "complete" : "in_progress",
+      brief: brief === null ? "missing" : /(?:^|\n)\s*-?\s*Status:\s*complete\s*(?:\n|$)/i.test(brief) ? "complete" : BRIEF_NOT_STARTED.test(brief) ? "not_started" : "in_progress",
       scan: scan ? { id: scan.payload.id, outcome: scan.payload.outcome, findings: scan.payload.findings } : null,
       last_web_check: lastCheck, expired, checked_on: date.iso,
     },

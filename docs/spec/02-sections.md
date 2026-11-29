@@ -11,7 +11,7 @@ See [the section booster map](05-boosters.md) for the installed sources and use 
 - Every question is phrased in **plain language oriented to the outcome** ("Do you already pay for a server somewhere?" not "Do you have VPS infrastructure?"), spoken in **User Language**, with a one-line reason why it matters.
 - Controls always visible: **skip** (recorded, does not block), **that's enough for this Section** in the conversation language (jump to exit criteria check).
 - Every answer → `answer_recorded` (checkpoint). Answers are never re-asked once recorded.
-- **Research what the user doesn't know** (principle 14, spec 07 §2): before the first batch of each Section S1–S8 the Conductor runs a per-Section scan (S1–S4: at least one targeted search; S5: the research itself; S6–S8: the freshness re-check `cite check --all` plus searches as needed) and shows the open Domain Brief and scan items for that Section as "Things you may not know", in User Language, each with source and date. Each item becomes a question (counts toward the batch size) or a `designer_filled` decision that cites it. Journal: `context_research` per research step.
+- **Research what the user doesn't know** (principle 14, spec 07 §2): before the first batch of each Section S1–S8 the Conductor runs a per-Section scan (S1: a small scan, at most 3 page reads and no prices, that creates the brief file with `Status: not started`; S2–S4: at least one targeted search; S5: the research itself; S6–S8: the freshness re-check `cite check --all` plus searches as needed) and shows the open Domain Brief and scan items for that Section as "Things you may not know", in User Language, each with source and date. Each item becomes a question (counts toward the batch size) or a `designer_filled` decision that cites it. Journal: `context_research` per research step.
 - **Evidence** (principle 1, spec 07 §3–4): every fact the Conductor states carries a cite tag (source URL, published/updated date, access date) within its freshness limit from `freshness.json`; `unverified` only after logged research failed. Web research is required: without it the skills stop (spec 07 §1).
 
 ## S0 — Intake
@@ -21,7 +21,7 @@ See [the section booster map](05-boosters.md) for the installed sources and use 
 - Booster: load grilling for targeted clarifying questions.
 - Output: `S0-intake.md` (English idea summary, conversation language, working slug and market); original idea in `S0.q1` and `project.idea_raw`, conversation language in `project.user_language`.
 - Exit: idea recorded, slug + display name proposed and confirmed (name can still change at S9 branding step), market (country) confirmed.
-- **Domain Brief** (after S0 closes, before S1's first batch): `.lvr/docs/research/domain-brief.md` — 8–15 cited items on the market's rules and regulations, typical and hidden costs, failure modes, key terms, and what similar users expect; each with an id `U-NN`, a source, and a target Section. Journal `context_research` (scope `brief`). Spec 07 §2.
+- S0 does no domain research.
 
 ## S1 — Context awal (what & for whom)
 
@@ -30,7 +30,8 @@ See [the section booster map](05-boosters.md) for the installed sources and use 
 - Use `profile list` to see available profiles and `profile plan` to join the confirmed types. A preview with `--types <id,id>` inspects options without writing a choice.
 - Booster: load grilling. Apply `define-problem-statement` and `mom-test` and consult the JTBD reference.
 - Output: `S1-context.md`; feeds `SPEC/prd.md`.
-- Exit: problem + audience + platform + success picture recorded.
+- Exit: problem + audience + platform + success picture recorded, and the user confirmed a one-paragraph summary.
+- **Domain Brief** (after S1 closes, before S2's first batch): `.lvr/docs/research/domain-brief.md` — 5–8 well-sourced items on the market's rules and regulations, cost traps (fee kinds only, no price figures), failure modes, key terms, and what similar users expect; each with an id `U-NN`, a source, and a target Section (S2–S8). Journal `context_research` (scope `brief`, section `S1`). Spec 07 §2.
 
 ### Profile additions
 

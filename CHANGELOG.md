@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.3 - 2026-11-29
+
+Interview order change from the ZCode trial: questions come before the domain research.
+
+### Changed
+
+- S0 no longer researches the domain. The interview asks its first questions right away.
+- The Domain Brief is built after S1 closes and before S2 opens. S1 now ends by confirming a short summary of the product type, users, problem and success picture, so the research targets what is really being built.
+- The brief has 5 to 8 well-sourced items instead of 8 to 15. Its costs heading is now "Cost traps" and names fee kinds without price figures. S2 and S5 still read every price live.
+- S1 runs a small scan of at most 3 page reads and creates the brief file with `Status: not started`. `resume status` reports `research.brief` as `not_started`, and `cite check` warns with `NO_DOMAIN_BRIEF` when S1 is done and the brief is missing or not started.
+- The brief freshness gate runs in S2 to S5.
+- A later change to the product type, the main market or in-product payments re-researches the brief items that depend on it.
+- Brief steps are journaled with `section: "S1"`. Projects started before 1.0.3, which logged them under S0, keep working.
+
 ## 1.0.2 - 2026-11-29
 
 ### Fixed

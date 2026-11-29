@@ -58,7 +58,7 @@ The Constitution of the LVR (Lazy Vibers Recipe) pipeline: the 14 rules that bin
 
 14. **Research what the user doesn't know**
 
-    The owner cannot ask about rules, costs, and pitfalls they have never heard of. Research the idea's domain before the interview (the Domain Brief) and again before each Section, show the findings in the User Language with source and date, and turn each finding into a question or a cited `designer_filled` decision. Recommendations cite this research; an unsourced "best practice" is not a reason. Web research is required: without working web search and page fetch, stop and explain how to enable them — never continue on memory.
+    The owner cannot ask about rules, costs, and pitfalls they have never heard of. Research the idea's domain once the first Section has confirmed what is being built (the Domain Brief, after S1) and again before each Section, show the findings in the User Language with source and date, and turn each finding into a question or a cited `designer_filled` decision. Recommendations cite this research; an unsourced "best practice" is not a reason. Web research is required: without working web search and page fetch, stop and explain how to enable them — never continue on memory.
 
 ## Before working
 

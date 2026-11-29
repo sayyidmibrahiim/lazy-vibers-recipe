@@ -2,7 +2,7 @@
 
 Candidate questions for Section S2. The English text is the source: translate each question into User Language when asking (conventions §4). Bank order is not ask order — `S2.qNN` ids are assigned in the order actually asked. Compose batches adaptively; never ask what `answers` already holds. Controls (skip, "enough for this Section") follow the engine's micro-batch loop.
 
-Booster note: no external booster — this bank plus the cost lead list below is the booster (the S2 routing: "internal cost fact-sheets as a lead list + live web verification"). The Domain Brief's cost items targeted at S2 are shown first (engine step 1b).
+Booster note: no external booster — this bank plus the cost lead list below is the booster (the S2 routing: "internal cost fact-sheets as a lead list + live web verification"). The Domain Brief's cost-trap items (fee kinds, no prices) targeted at S2 are shown first (engine step 1b).
 
 ## Opening questions (establish first, in this order)
 

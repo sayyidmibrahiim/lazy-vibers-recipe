@@ -30,9 +30,9 @@ The skills keep this list as plain text (no tags) in their stop message; this sp
 
 ## 2. Domain Brief and per-Section scans
 
-- **Domain Brief** — `.lvr/docs/research/domain-brief.md`, built right after S0 closes and before S1's first batch, on the confirmed idea and market (`S0` metadata). It lists what a person in the user's position usually does not know: rules and regulations for the market, typical and hidden costs, common failure modes, key terms, what similar users expect. Target: 8–15 items. Every item has an id `U-NN`, a source (§3), a target Section (`S1`–`S8`), and a `Became` cell. Template and search lists: `skills/lvr-init-new-idea/references/sections/S0-domain-brief.md`.
+- **Domain Brief** — `.lvr/docs/research/domain-brief.md`, built right after S1 closes and before S2's first batch, on the confirmed product type, users, problem, success picture and market. S0 does no domain research; S1 runs only a small scan (at most 3 page reads, no prices) that creates the file with `Status: not started`. Status values: `not started | in progress | complete`. It lists what a person in the user's position usually does not know: rules and regulations for the market, cost traps (fee kinds only, no price figures; S2 and S5 read prices live), common failure modes, key terms, what similar users expect. Target: 5–8 well-sourced items. A later change to the product type, the main market or in-product payments researches the dependent items again. Every item has an id `U-NN`, a source (§3), a target Section (`S2`–`S8`), and a `Became` cell. Template and search lists: `skills/lvr-init-new-idea/references/sections/S0-domain-brief.md`.
 - **Per-Section scan** — before the first batch of each Section S1–S8 (once per Section; a loop-back does not re-scan):
-  - **Brief freshness gate (A13), first, in S1–S5** (S6–S8 use `cite check --all`, below): run `cite check --file .lvr/docs/research/domain-brief.md`. For every finding whose `owner` is this Section and whose id is I6, I7, I8 or I10 (the item's source expired, or is too thin, or its failed research went stale) and whose item is still open (`Became` empty): research the item again (one `context_research` step, `scope: "scan"`, `findings` = that item, `note` saying it is a refresh), replace its `Source` cell, and run the check again. Repeat until no such finding is left for this Section's items. Items whose research failed again become `[unverified: …]` markers (§3.3) and are questions, never decisions. Only then does the scan search for new unknowns and show the items.
+  - **Brief freshness gate (A13), first, in S2–S5** (S6–S8 use `cite check --all`, below): run `cite check --file .lvr/docs/research/domain-brief.md`. For every finding whose `owner` is this Section and whose id is I6, I7, I8 or I10 (the item's source expired, or is too thin, or its failed research went stale) and whose item is still open (`Became` empty): research the item again (one `context_research` step, `scope: "scan"`, `findings` = that item, `note` saying it is a refresh), replace its `Source` cell, and run the check again. Repeat until no such finding is left for this Section's items. Items whose research failed again become `[unverified: …]` markers (§3.3) and are questions, never decisions. Only then does the scan search for new unknowns and show the items.
   - S1–S4: at least one targeted search for the Section's topic in the user's market.
   - S5: the deep research is the scan; it starts with the brief items targeted at S5.
   - S6–S8: the freshness re-check — `cite check --all`; every expired fact is researched again before the Section uses it — plus targeted searches as needed.
@@ -154,7 +154,7 @@ Every research step (one topic, any number of queries) is journaled once, found 
 
 `context_research` — the same fields without `purpose`, plus:
 
-- `scope` — `brief | scan`. `brief` needs `section: "S0"`; `scan` needs `S1`…`S8`.
+- `scope` — `brief | scan`. `brief` needs `section: "S1"` (`S0` is still accepted for projects started before 1.0.3); `scan` needs `S1`…`S8`.
 - `purpose` is **refused** on `context_research` (A10: `INVALID_PAYLOAD`, `details.field: "purpose"`).
 - `findings` — the `U-NN` ids this step added or updated. `brief` needs at least one, except a step with `outcome: "failed"` and a non-empty `note` (A11: nothing was found for that heading; the brief's `None found — <queries, RQ id>` line cites this event); `scan` may be empty when `note` says why.
 - `note` — optional string, for example `no new unknowns — the S2 costs were all covered by U-04…U-07`.
@@ -213,7 +213,7 @@ In every scanned file, outside the ignored text:
   - its text holds the id of another decision that itself rests on an unverified fact (followed to the end of the chain; the chain is built from `state.json` and every scanned file).
   One finding per decision per file.
 - In `.lvr/docs/research/domain-brief.md`: each table row whose first cell is `U-NN` is a brief item. The table needs `Section` and `Became` columns. When `state.json` is readable and the item's Section is `done`, its `Became` cell must hold an answer id (`S<n>.q<n>`) or a decision id (`D-NNN`) → else I13. A missing or invalid Section cell (not `S1`–`S8`) → I13. When `state.json` is readable, every id in `Became` must exist (A3): an answer id that is a recorded, non-skipped answer, a decision id that is in `decisions[]`; otherwise → I13 (also when the Section is not done).
-- Warning `NO_DOMAIN_BRIEF` when `state.json` says S0 is `done` and the brief file is missing (a project started before ticket 26; `/lvr-continue` builds it). Warning `NO_JOURNAL` when the journal is missing: no `RQ` id resolves, so every unverified marker is I9.
+- Warning `NO_DOMAIN_BRIEF` when `state.json` says S1 is `done` and the brief file is missing (`/lvr-continue` builds it). Warning `NO_JOURNAL` when the journal is missing: no `RQ` id resolves, so every unverified marker is I9.
 
 ### 6.4 Findings (normative ids, codes, messages)
 
@@ -243,7 +243,7 @@ Each finding: `{ "id", "group": "I", "code", "file", "line", "message", "owner",
 
 Order of checks inside one tag: I3, then I4 and I5; a tag with any of these leaves its group (§4.2). A marker: I3, then I9, then I10. One I1 per line at most. Findings sort by file (scan order), then line, then the number in the id; `state.json` findings come last, by decision id.
 
-**Owner**: `.lvr/docs/sections/S<n>-*.md` → `S<n>` (`S4-additions.md` → `lvr-add-feature`); a Domain Brief item row → its Section cell when valid, else `S0`; other `.lvr/docs/research/*.md` lines → `S0`; `state.json` → the decision's `section`; bundle files → `S9`.
+**Owner**: `.lvr/docs/sections/S<n>-*.md` → `S<n>` (`S4-additions.md` → `lvr-add-feature`); a Domain Brief item row → its Section cell when valid, else `S1`; other `.lvr/docs/research/*.md` lines → `S1` (the brief is built when S1 closes); `state.json` → the decision's `section`; bundle files → `S9`.
 
 ### 6.5 `needs_model`
 
@@ -272,7 +272,7 @@ Fixed items, emitted when at least one file was scanned, each `{ "id", "group": 
 
 ## 7. Callers
 
-- `/lvr-init-new-idea` — web research check (Step 1; a stop leaves at most an empty `<slug>/`, which the next run reuses, A16); Domain Brief after S0, then `cite check --file .lvr/docs/research/domain-brief.md` until clean; the per-Section scan in the engine, whose first step in S1–S5 is the brief freshness gate (§2, A13) and in S6–S8 `cite check --all`; `cite check --file .lvr/docs/sections/S5-research.md` before S5 closes; S9 cross-check rule X8. A tool outage in any step stops the skill (§1.0).
+- `/lvr-init-new-idea` — web research check (Step 1; a stop leaves at most an empty `<slug>/`, which the next run reuses, A16); Domain Brief after S1 closes, then `cite check --file .lvr/docs/research/domain-brief.md` until clean; the per-Section scan in the engine, whose first step in S2–S5 is the brief freshness gate (§2, A13) and in S6–S8 `cite check --all`; `cite check --file .lvr/docs/sections/S5-research.md` before S5 closes; S9 cross-check rule X8. A tool outage in any step stops the skill (§1.0).
 - `/lvr-continue` — the web research check before any Section work; finishes a missing or partial Domain Brief before the next batch.
 - `/lvr-handoff` — gap lint group I: `lint run` runs the `cite check --all` checks and adds the I findings and `needs_model` items to its output (`--group I` alone is allowed; `--journal` journals them as `gap_found` like any finding). Prose fallback: `references/lint-checklist.md` group I.
 - `crosscheck` — rule X8 "Every claim carries a valid, fresh citation or a logged unverified marker" = ids I1–I13. X6 (E4) defers to group I: E4 accepts a date, a `[cite: …]` tag or an `[unverified: …]` marker, never a bare `unverified` (which I9 forbids).
@@ -308,7 +308,7 @@ Fixed items, emitted when at least one file was scanned, each `{ "id", "group": 
 | A10 | `research log`: published/updated not after accessed or today, no `purpose` on `context_research`, no sources on `failed` | §5 |
 | A11 | `scope: brief` may be a failed step with `findings: []` plus `note` | §5 |
 | A12 | regulation: the source must also have been read within the limit (ruling 2 read literally) | §4, §4.1, §4.2 |
-| A13 | brief freshness gate at the start of every S1–S5 scan; "(source, date)" in the message | §2 |
+| A13 | brief freshness gate at the start of every S2–S5 scan; "(source, date)" in the message | §2 |
 | A14, A15 | outage is not failed research; web check tries up to 3 results | §1, §1.0 |
 | A16 | `gate subfolder` and `gate check` reuse an existing empty `<slug>/` | skill Check 4 |
 | A17 | DECISIONS.md Status read case- and emphasis-insensitively | §6.3 |

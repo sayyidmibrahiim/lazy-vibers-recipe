@@ -10,7 +10,7 @@ Skills are plain markdown instruction files (Agent Skills format) living in `ski
 
 **Flow**:
 1. Folder Gate → proceed / create subfolder / refuse with pointers; then the web research check (spec 07 §1) before anything is written — fail → explain how to enable web search + fetch, stop.
-2. S0 intake: capture idea verbatim, detect + confirm User Language, propose slug + name, confirm the market (country); then the Domain Brief (spec 07 §2).
+2. S0 intake: capture idea verbatim, detect + confirm User Language, propose slug + name, confirm the market (country). No domain research in S0; the Domain Brief is built after S1 closes (spec 07 §2).
 3. **Booster bootstrap** (core check → install → interactive failure handling; `05-boosters.md`).
 4. Sections S1–S8 in order with checkpoints, each opened by its per-Section scan and "Things you may not know" (spec 07 §2); S6 loop-backs as specified; at S7, before the lock question, the light scope review (`08-review.md` §14) when `/lvr-review-plan` is installed (skippable); scope lock mandatory before S8.
 5. S9 compile the Blueprint Bundle.
@@ -28,7 +28,7 @@ Skills are plain markdown instruction files (Agent Skills format) living in `ski
 1. Read `.lvr/state.json`. Missing → explain and suggest `/lvr-init-new-idea` (with Folder Gate guidance). Corrupt → rebuild by journal replay, report what was reconstructed.
 2. Print a plain-language progress summary: project name, current Section, answered/total, pending loop-backs, booster status, last activity time.
 3. Offer the right next action: retry the failed step (if this run's session recovered from an `error`: `sessions[-1].recovered_error` is not null) / resume interview / answer pending loop-back / finish S9 generation (if scope locked, bundle incomplete) / run handoff (if bundled, handoff open) / suggest `build`, `add-feature` or `review-plan` (if bundled, handoff done).
-4. Before any Section work: the web research check (spec 07 §1; fail → journal it, explain, stop). Then finish a missing or partial Domain Brief (S0 done) and the current Section's scan if not yet journaled.
+4. Before any Section work: the web research check (spec 07 §1; fail → journal it, explain, stop). Then finish a missing or partial Domain Brief (S1 done) and the current Section's scan if not yet journaled.
 5. Resume the current Section exactly where it stopped (micro-batch boundary).
 
 **Never**: skip ahead of scope lock · re-ask answered questions.
@@ -129,4 +129,4 @@ Loaded by every LVR skill before any work. The list below is a summary; the full
 11. **License discipline** — NC content is a runtime dependency, never vendored.
 12. **Fill what the user couldn't ask** — the owner is non-technical: they cannot name what they don't know. Important decisions that were never surfaced are made proactively, recorded with status `designer_filled`, and shown visibly for correction — never silent, never buried. The gap between what users say and what they need is the pipeline's job, not theirs.
 13. **Disk is memory** — the pipeline's memory lives in `.lvr/`, never in the context window. Any model able to follow the skill files finishes what any model started: checkpoint on pressure, reload from disk instead of improvising, continue truncated work instead of regenerating (spec 06).
-14. **Research what the user doesn't know** — a Domain Brief after S0 and a scan before each Section surface the rules, costs and pitfalls the owner cannot ask about, shown in User Language with source and date; each becomes a question or a cited `designer_filled` decision; recommendations cite the research, never an unsourced "best practice"; no web research → stop, never continue on memory (spec 07).
+14. **Research what the user doesn't know** — a Domain Brief after S1 and a scan before each Section surface the rules, costs and pitfalls the owner cannot ask about, shown in User Language with source and date; each becomes a question or a cited `designer_filled` decision; recommendations cite the research, never an unsourced "best practice"; no web research → stop, never continue on memory (spec 07).

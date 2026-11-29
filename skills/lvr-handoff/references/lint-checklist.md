@@ -158,7 +158,7 @@ Material: `.lvr/docs/sections/*.md`, `.lvr/docs/research/*.md`, every bundle Mar
 - I12 no recommendation leans on "best practice", "industry standard", or "experts recommend" without a cite; every recommendation section holds at least one cite
 - I13 every Domain Brief item names its Section (S1–S8), and once that Section is done its `Became` cell holds an answer id or decision id that exists in state
 
-A missing Domain Brief in a project whose S0 is done is reported as a warning (an older project), not a finding: `/lvr-continue` builds it.
+A missing Domain Brief in a project whose S1 is done is reported as a warning, not a finding: `/lvr-continue` builds it.
 
 ## Owners
 
@@ -172,4 +172,4 @@ A missing Domain Brief in a project whose S0 is done is reported as a warning (a
 | F4 | S9 cross-check | S9 procedure |
 | G3–G6 | S9 (AGENTS.md authored there) | S9 procedure; precise per-file instruction if init skill absent |
 | G1–G2, H1–H3 | this skill | Emit step, automatic — never user-facing |
-| I | the Section that owns the file (a section record → that Section; the Domain Brief → S0, an item → its Section; bundle files → S9) | research the fact again (`research log`), fix the record, then S9 re-compiles the bundle lines that repeat it |
+| I | the Section that owns the file (a section record → that Section; the Domain Brief → S1, an item → its Section; bundle files → S9) | research the fact again (`research log`), fix the record, then S9 re-compiles the bundle lines that repeat it |

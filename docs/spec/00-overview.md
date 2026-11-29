@@ -51,7 +51,7 @@ Each skill ships `scripts/lvr.mjs` for the deterministic bookkeeping (journal, s
 - **Web research is required**: every claim rests on live, cited, fresh research; no memory fallback and no degraded research mode (ADR-0007, which supersedes ADR-0004 for research only; contract in `07-research.md`).
 - Skill external loading is **per Section** via the Conductor; every Section boundary produces a section record + checkpoint (ADR-0005).
 - The pipeline is **honest**: evidence-first, anti-yes-man, assumptions flagged, "I don't know → research" allowed (Constitution).
-- The pipeline **researches what the user doesn't know**: a Domain Brief after S0 and a scan before each Section; every fact cited with source and dates, within its freshness limit; web research is required — no web, no run (Constitution principles 1 and 14, spec 07).
+- The pipeline **researches what the user doesn't know**: a Domain Brief after S1 and a scan before each Section; every fact cited with source and dates, within its freshness limit; web research is required — no web, no run (Constitution principles 1 and 14, spec 07).
 
 ## Non-goals
 
