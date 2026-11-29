@@ -5,6 +5,7 @@
 ### Fixed
 
 - The capability probe's three-step order check now expects `AMMAG`, which is GAMMA written backwards. The old key `AGMA` failed every model that answered correctly, so a T2 or T3 model was refused at setup.
+- `/lvr-init-new-idea` can start again in a folder where an earlier setup stopped before the interview, such as after a failed probe. The Folder Gate returns `pass_restart` instead of calling the folder a damaged project, and the old journal is kept.
 
 ## 1.0.1 - 2026-11-27
 

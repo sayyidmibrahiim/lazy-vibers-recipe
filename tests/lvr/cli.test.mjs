@@ -201,3 +201,22 @@ test("the order probe accepts GAMMA written backwards", () => {
   assert.equal(grade("ALPHA\n2\nAMMGA\n").pass, false);
   assert.equal(grade("2\nALPHA\nAMMAG\n").pass, false);
 });
+
+test("the folder gate lets a setup that stopped at the probe start again", (t) => {
+  const { run } = fixture(t);
+  const append = (type, payload) => run("journal", "append", "--type", type, "--payload", JSON.stringify(payload));
+  append("session_start", { skill: "lvr-init-new-idea", session_id: null, session_id_reason: "CLI fixture" });
+  append("folder_gate_passed", {});
+  append("tier_declared", { tier: "T2" });
+  append("capability_probe_failed", { step: "order" });
+  append("session_end", { reason: "cancelled", note: "probe failed" });
+  const gate = run("gate", "check");
+  assert.equal(gate.verdict, "pass_restart");
+  assert.equal(gate.existing.stopped_at, "capability_probe_failed");
+  append("session_start", { skill: "lvr-init-new-idea", session_id: null, session_id_reason: "CLI fixture" });
+  append("folder_gate_passed", { restart: true });
+  append("tier_declared", { tier: "T2" });
+  append("capability_probe_passed", { steps: ["json", "order", "sentence"] });
+  append("section_start", { section: "S0" });
+  assert.equal(run("gate", "check").verdict, "refuse_existing");
+});

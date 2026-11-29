@@ -218,6 +218,7 @@ Post-lock additions: `/lvr-add-feature` records captures and their decision line
 Mandatory first step of idea init. Check in this order:
 
 1. cwd contains `.lvr/state.json` (or the old `.lvp/state.json` / `.lvp/journal.ndjson`) → refuse init. Print the progress summary and recommend /lvr-continue (it migrates an old project).
+   Exception: `.lvr/journal.ndjson` without `state.json`, ending in `session_end`, with no `section_start` or `answer_recorded`, is a setup that stopped before S0, such as a failed probe. Init starts again in place (`pass_restart`), keeps that journal and continues its numbering.
 2. cwd is empty (ignore OS junk: `.DS_Store`, `Thumbs.db`, `desktop.ini`) → proceed in place.
 3. cwd has project markers (`.git`, `package.json`, `Cargo.toml`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `.solution`, `*.csproj`, …) and no `.lvr/` → refuse: an existing project lives here. Recommend running init in an empty or new folder; offer the plan review skill (/lvr-review-plan) for that project.
 4. cwd has at least one subdirectory with project markers (e.g. a projects root) → create the subfolder `./<slug>/` (slug from the idea, confirm with the user) and proceed there. Journal: `folder_gate_subfolder_created`.

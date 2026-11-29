@@ -2366,6 +2366,18 @@ function gateCheck(dir, ideaSlug) {
   const jp = path.join(lvr, "journal.ndjson");
   const hasState = fs.existsSync(sp), hasJournal = fs.existsSync(jp);
   const lvpOnly = !hasState && !hasJournal && legacyHolds(dir);
+  if (!hasState && hasJournal) {
+    // A setup that stopped before S0 (probe failure, booster stop) captured nothing: let /lvr-init-new-idea start again on the same journal.
+    const j = readJournal(dir);
+    const last = j.events.at(-1);
+    const setupOnly = j.healthy && last?.type === "session_end" && !j.events.some((e) => e.type === "section_start" || e.type === "answer_recorded");
+    if (setupOnly) {
+      const stop = [...j.events].reverse().find((e) => e.type !== "session_end");
+      res.check = 1; res.verdict = "pass_restart";
+      res.existing = { name: null, current_section: null, last_activity: j.last_ts, stopped_at: stop?.type ?? null };
+      return res;
+    }
+  }
   if (hasState || hasJournal || lvpOnly) {
     res.check = 1;
     const folder = lvpOnly ? ".lvp" : ".lvr";
