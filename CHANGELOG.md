@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-11-29
+
+### Fixed
+
+- The capability probe's three-step order check now expects `AMMAG`, which is GAMMA written backwards. The old key `AGMA` failed every model that answered correctly, so a T2 or T3 model was refused at setup.
+
 ## 1.0.1 - 2026-11-27
 
 Fixes for the five defects found in the real-project planning trials.

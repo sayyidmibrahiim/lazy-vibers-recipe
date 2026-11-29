@@ -2,7 +2,7 @@
 
 Use the [repository rules](../../AGENTS.md) and [spec overview](../spec/00-overview.md) when changing Lazy Vibers Recipe. Open the latest `master` and check `git status --short` and `git log --oneline -12` before continuing the release roadmap. Read the ticket and its evidence before changing its status.
 
-**Release roadmap: all 40 tickets complete. v1.0.0 released on 2026-11-27. v1.0.1, with the five trial defect fixes, released on 2026-11-27.**
+**Release roadmap: all 40 tickets complete. v1.0.0 released on 2026-11-27. v1.0.1, with the five trial defect fixes, released on 2026-11-27. v1.0.2, with the capability probe fix from the ZCode trial, pushed to `master` on 2026-11-29.**
 
 ## Verified work
 
@@ -30,7 +30,7 @@ The trial README lists five defects for later fixes, tracked locally as `.scratc
 
 ## Next session
 
-No open tickets or trial defects remain. CI passed on `195abc0`, and tag `v1.0.1` and its [GitHub Release](https://github.com/sayyidmibrahiim/lazy-vibers-recipe/releases/tag/v1.0.1) are published. Installing `#v1.0.1` into a clean folder gave all seven skills, and the helper script reported version 1.0.1. On 2026-11-29 the README was updated for the finished v1.0.1 state: plan-first wording, agent-neutral install and start commands, trial results, and four trial dashboard screenshots. Ask the owner what comes next. Keep the one-change-per-session pattern and a fresh handoff after each change.
+No open tickets or trial defects remain. CI passed on `195abc0`, and tag `v1.0.1` and its [GitHub Release](https://github.com/sayyidmibrahiim/lazy-vibers-recipe/releases/tag/v1.0.1) are published. Installing `#v1.0.1` into a clean folder gave all seven skills, and the helper script reported version 1.0.1. On 2026-11-29 the README was updated for the finished v1.0.1 state: plan-first wording, agent-neutral install and start commands, trial results, and four trial dashboard screenshots. On 2026-11-29 the owner started a staged trial in ZCode on Windows. The probe answer-key fix is v1.0.2. Fix each trial bug, commit and push it to `master`, then give update steps for every harness. Ask the owner what comes next. Keep the one-change-per-session pattern and a fresh handoff after each change.
 
 ## Recover the working archive
 

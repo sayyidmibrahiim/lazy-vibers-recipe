@@ -191,3 +191,13 @@ test("new blueprint indexes declare the full bundle and reject unusable lists", 
   const lint = run("lint", "run", "--group", "H");
   assert.ok(lint.findings.some((entry) => entry.id === "H3" && entry.message.includes("project-relative")));
 });
+
+test("the order probe accepts GAMMA written backwards", () => {
+  const grade = (reply) => {
+    const result = spawnSync(process.execPath, [cli, "probe", "grade", "--step", "order", "--in", "-"], { encoding: "utf8", env: environment, input: reply });
+    return JSON.parse(result.stdout);
+  };
+  assert.equal(grade("ALPHA\n2\nAMMAG\n").pass, true);
+  assert.equal(grade("ALPHA\n2\nAMMGA\n").pass, false);
+  assert.equal(grade("2\nALPHA\nAMMAG\n").pass, false);
+});

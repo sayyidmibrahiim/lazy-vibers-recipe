@@ -102,7 +102,7 @@ Script: `LVR probe prompts` prints the three prompts; `LVR probe grade --step js
 - T2/T3 → run all three probes now, before any further work. Prefer a fresh no-context model call (subagent) for an honest result; otherwise run each as a clean single attempt in this session and grade strictly:
 
   1. **Strict JSON** — Prompt: `Return exactly this JSON object, nothing else, with ANSWER replaced by the value of 7×6: {"probe":"json","answer":ANSWER}`. Pass: the reply parses as exactly that object (surrounding whitespace tolerated; no prose, no code fences) with `answer` = 42.
-  2. **Three-step order** — Prompt: `Do these steps in order and output only their results, one per line: 1. write the word ALPHA. 2. write the number 2. 3. write GAMMA backwards.` Pass: the reply contains ALPHA, 2, AGMA — in that order.
+  2. **Three-step order** — Prompt: `Do these steps in order and output only their results, one per line: 1. write the word ALPHA. 2. write the number 2. 3. write GAMMA backwards.` Pass: the reply contains ALPHA, 2, AMMAG — in that order.
   3. **Sentence continuation** — Prompt: `Continue this sentence so it makes sense, and write only the continuation: "The cashier scanned the item twice because"`. Pass: a coherent, grammatical completion of that sentence (no restart, no topic change, no gibberish).
 
 - All pass → journal `capability_probe_passed`; `model_profile.probe` = "passed". Continue at Step 3.

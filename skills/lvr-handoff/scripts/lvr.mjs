@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // ---------------------------------------------------------------- 1. constants
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const LVR_SCHEMA = 2;
 const SELF = fileURLToPath(import.meta.url);
 const SCRIPT_DIR = path.dirname(SELF);
@@ -2425,7 +2425,7 @@ function gradeProbe(step, reply) {
   }
   if (step === "order") {
     const lines = text.split(/\r?\n/).map((l) => l.trim().replace(/^(\d+[.)]|[-*])\s*/, "")).filter((l) => l !== "");
-    const want = ["ALPHA", "2", "AGMA"];
+    const want = ["ALPHA", "2", "AMMAG"];
     let at = 0;
     for (const w of want) {
       const i = lines.indexOf(w, at);
