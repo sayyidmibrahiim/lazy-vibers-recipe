@@ -2,7 +2,7 @@
 
 Use the [repository rules](../../AGENTS.md) and [spec overview](../spec/00-overview.md) when changing Lazy Vibers Recipe. Open the latest `master` and check `git status --short` and `git log --oneline -12` before continuing the release roadmap. Read the ticket and its evidence before changing its status.
 
-**Release roadmap: all 40 tickets complete. v1.0.0 released on 2026-11-27. v1.0.1, with the five trial defect fixes, released on 2026-11-27. v1.0.2, with the capability probe fix from the ZCode trial, pushed to `master` on 2026-11-29.**
+**Release roadmap: all 40 tickets complete. v1.0.0 released on 2026-11-27. v1.0.1, with the five trial defect fixes, released on 2026-11-27. v1.0.2, with the capability probe and restart fixes from the ZCode trial, released on 2026-11-29 (tag `v1.0.2` on `a1214da`).**
 
 ## Verified work
 
